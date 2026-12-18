@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/visits/{visitId} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function valid() {
+        let v = request.resource.data;
+        return v.keys().hasOnly(['id','shopName','outcome','note','createdAt','syncedAt'])
+          && v.id == visitId
+          && visitId.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$')
+          && v.shopName is string && v.shopName.size() > 0 && v.shopName.size() <= 160
+          && v.outcome in ['Successful','Follow-up required','Not interested','Shop closed','Other']
+          && v.note is string && v.note.size() <= 4000
+          && v.createdAt is timestamp && v.syncedAt == request.time;
+      }
+      allow read: if owner();
+      allow create: if owner() && valid();
+      allow update: if owner() && valid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['syncedAt']);
+      allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "FieldSync",
+    "slug": "fieldsync",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/fieldsync.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": ["expo-sqlite", "expo-font"]
+  }
+}
