@@ -79,6 +79,8 @@ npm run typecheck
 
 All 16 tests and TypeScript checks passed. The local MongoDB connection was verified.
 
+The signed Android 1.0.0 APK launched offline on an Android 16 emulator without Expo Go. After a forced restart, the sample visit was still visible as **Pending**. The APK and signing keys are kept outside Git.
+
 In a live Firebase check, an anonymous user could read their own visit path. Firestore blocked the same user from reading another user’s path. The check wrote no visits. Uploads from a phone still need testing.
 
 Codex helped build the screens, offline storage and backend adapters, then write and run the tests.

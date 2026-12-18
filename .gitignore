@@ -60,3 +60,5 @@ build/
 .npmrc
 google-services.json
 GoogleService-Info.plist
+/.signing/
+/apk/
