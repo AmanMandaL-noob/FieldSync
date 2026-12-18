@@ -77,6 +77,8 @@ npm test
 npm run typecheck
 ```
 
-All 16 tests and TypeScript checks passed. The local MongoDB connection was verified. Device uploads, live Firebase and Firestore rule enforcement still need testing.
+All 16 tests and TypeScript checks passed. The local MongoDB connection was verified.
+
+In a live Firebase check, an anonymous user could read their own visit path. Firestore blocked the same user from reading another user’s path. The check wrote no visits. Uploads from a phone still need testing.
 
 Codex helped build the screens, offline storage and backend adapters, then write and run the tests.
